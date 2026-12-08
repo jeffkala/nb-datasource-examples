@@ -16,11 +16,11 @@ class DeviceRegistration(Job):
         name = "Device Register."
         description = "Register all devices in NMS."
         has_sensitive_variables = False
-        hidden = True
+        hidden = False
 
     def run(self, *args, **kwargs):  # pragma: no cover
         """Process device registration job."""
-        self.debug("Starting Device Registration for %s.", kwargs["devices"])
+        self.debug("Starting Device Registration for %s.", kwargs)
 
 
 jobs = [DeviceRegistration]
