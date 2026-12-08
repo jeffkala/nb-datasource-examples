@@ -38,6 +38,10 @@ class DeviceRegistrationReceiver(JobHookReceiver):
 
     def receive_job_hook(self, change, action, changed_object):
         """Job Hook Code"""
+        self.logger.info("Change: %s", change)
+        self.logger.info("Action: %s", action)
+        self.logger.info("changed_object: %s", changed_object)
+
         if action == ObjectChangeActionChoices.ACTION_DELETE:
             self.logger.info("Object was deleted, the device needs to be unregistered")
         snapshots = change.get_snapshots()
