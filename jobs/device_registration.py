@@ -20,7 +20,7 @@ class DeviceRegistration(Job):
 
     def run(self, *args, **kwargs):  # pragma: no cover
         """Process device registration job."""
-        self.debug("Starting Device Registration for %s.", self.devices)
+        self.logger.debug("Starting Device Registration for %s.", self.devices)
 
 
 jobs = [DeviceRegistration]
